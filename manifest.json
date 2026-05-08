@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "VibeBug",
+  "description": "Inspect, tweak, comment, and review page UI directly in Chrome.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Toggle VibeBug"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content-script.js",
+        "app/*.js",
+        "core/*.js",
+        "modules/**/*.js",
+        "styles/*.css",
+        "utils/*.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
